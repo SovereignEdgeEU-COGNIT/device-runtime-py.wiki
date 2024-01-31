@@ -10,4 +10,4 @@ sr_conf.faas_flavour = "Energy"
 Being,
 * **sr_conf.name**, the one given to the SR that's going to be deployed. 
 * **sr_conf.scheduling_policies**, a list of policies that can apply to the deployment of the SR about to be deployed, which can be set as specified in the example by default. 
-* **sr_conf.faas_flavour**, the FLAVOUR that user wants to use for its deployment (The available Flavours can be checked in Templates -> Services within the Testbed's Dashboard), in principle each UC has its own Flavour (or Service template) defined in the Testbed, being "Energy", "SmartCity", "Cybersec" and "Nature" the ones that are to be used.  
+* **sr_conf.faas_flavour**, the FLAVOUR that user wants to use for its deployment (The available Flavours can be checked in Templates -> Services within the Testbed's Dashboard), in principle each UC has its own Flavour (or Service template) defined in the Testbed, being _"Energy"_, _"SmartCity"_, _"Cybersec"_ and _"Nature"_ the ones that are to be used.  
