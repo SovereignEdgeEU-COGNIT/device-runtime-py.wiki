@@ -7,4 +7,7 @@ sr_conf.name = "Example Serverless Runtime"
 sr_conf.scheduling_policies = [EnergySchedulingPolicy(50)]
 sr_conf.faas_flavour = "Energy"
 ```
-Being name the one given to the SR that's going to be deployed. The Scheduling policies is a list of policies that can apply to the deployment of the SR about to be deployed, which can be set as specified in the example by default. And the faas_flavour is the FLAVOUR that user wants to use for its deployment (The available Flavours can be checked in Templates -> Services within the Testbed's Dashboard), in principle each UC has its own Flavour (or Service template) defined in the Testbed, being "Energy", "SmartCity", "Cybersec" and "Nature" the ones that are to be used.  
+Being,
+* **sr_conf.name**, the one given to the SR that's going to be deployed. 
+* **sr_conf.scheduling_policies**, a list of policies that can apply to the deployment of the SR about to be deployed, which can be set as specified in the example by default. 
+* **sr_conf.faas_flavour**, the FLAVOUR that user wants to use for its deployment (The available Flavours can be checked in Templates -> Services within the Testbed's Dashboard), in principle each UC has its own Flavour (or Service template) defined in the Testbed, being "Energy", "SmartCity", "Cybersec" and "Nature" the ones that are to be used.  
