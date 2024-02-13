@@ -32,24 +32,3 @@ The ¡ATTENTION! prefixed warning, are only temporary ones to warn the user that
   }
 }
 ```
-```
-{
-  "SERVERLESS_RUNTIME": {
-    "NAME": "Example Serverless Runtime",
-    "FAAS": {
-      "CPU": 1,
-      "MEMORY": 128,
-      "DISK_SIZE": 1024,
-      "FLAVOUR": "nature"
-    },
-    "DAAS": {
-      "CPU": 1,
-      "MEMORY": 128,
-      "DISK_SIZE": 1024,
-      "FLAVOUR": "s3"
-    },
-    "SCHEDULING": {},
-    "DEVICE_INFO": {}
-  }
-}
-```
