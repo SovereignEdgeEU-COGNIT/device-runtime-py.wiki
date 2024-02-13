@@ -10,5 +10,46 @@ When running the Device Runtime library against a given COGNIT instance, the use
 ```
 The ¡ATTENTION! prefixed warning, are only temporary ones to warn the user that REQUIREMENTS are not being sent to COGNIT, until the Scheduling schema is fully working in the Testbed's COGNIT instance.
 
-## JSON structure of the request
-
+## JSON structure of the request:
+```
+{
+  'SERVERLESS_RUNTIME': { 
+    'NAME': 'Example Serverless Runtime',
+    'FAAS': {
+      'CPU': 1, 
+      'MEMORY': 768, 
+      'DISK_SIZE': 3072, 
+      'FLAVOUR': 'Energy', 
+      'ENDPOINT': ''
+  }, 
+  'SCHEDULING': {
+    'POLICY': 'ENERGY'
+  }, 
+  'DEVICE_INFO': {
+    'LATENCY_TO_PE': 0.156159, 
+    'GEOGRAPHIC_LOCATION': "{'ip': '193.145.247.253', 'city': 'Arrasate / Mondragón', 'region': 'Basque Country', 'country': 'ES', 'loc': '43.0644,-2.4898', 'org': 'AS766 Entidad Publica Empresarial Red.es', 'postal': '20500', 'timezone': 'Europe/Madrid', 'readme': 'https://ipinfo.io/missingauth'}"
+    }
+  }
+}
+```
+```
+{
+  "SERVERLESS_RUNTIME": {
+    "NAME": "Example Serverless Runtime",
+    "FAAS": {
+      "CPU": 1,
+      "MEMORY": 128,
+      "DISK_SIZE": 1024,
+      "FLAVOUR": "nature"
+    },
+    "DAAS": {
+      "CPU": 1,
+      "MEMORY": 128,
+      "DISK_SIZE": 1024,
+      "FLAVOUR": "s3"
+    },
+    "SCHEDULING": {},
+    "DEVICE_INFO": {}
+  }
+}
+```
