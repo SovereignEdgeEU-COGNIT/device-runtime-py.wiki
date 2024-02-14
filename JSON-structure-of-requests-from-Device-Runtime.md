@@ -1,4 +1,4 @@
-# JSON structure of requests from Device Runtime
+## Example request of a Device Runtime
 
 When running the Device Runtime library against a given COGNIT instance, the users application should print these warnings or similar ones:
 ```
