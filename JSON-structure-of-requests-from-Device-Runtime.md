@@ -32,3 +32,10 @@ The ¡ATTENTION! prefixed warning, are only temporary ones to warn the user that
   }
 }
 ```
+- **'FAAS'** field:<br>
+Specs of the FAAS (function execution environment) component, being FLAVOUR the one used for the deployment of the VM within COGNIT.
+- **'SCHEDULING'** field:<br>
+Defines the Scheduling of the request's SR. This is where the REQUIREMENTS (the deployment preferences specified by the user's app) will be specified (which are disabled temporarily).
+- **'DEVICE_INFO'** field:<br>
+Additional device information is given to COGNIT. Being LATENCY_TO_PE, latency to Provisioning Engine in seconds, plus Geolocation information (only available in the Python version), based on the IP information.
+ 
