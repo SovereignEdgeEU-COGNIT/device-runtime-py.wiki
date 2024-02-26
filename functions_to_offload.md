@@ -47,6 +47,65 @@ pip install pandas
 - Once this is done, you can save the VM instance's current state as an image within Cognit:
 First, save the current instance's image clicking on Instances -> VMs -> Click on the instance where you performed the changes, <br>
 Once you are in the VM instance info screen, go to the Storage tab, and click on the little floppy disk icon, as shown in:
-![cognit_DR-PY_docs_vm_inst_storage](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/assets/5037825/510878b4-a0b9-4aa6-8a12-4e85f807d45c)
 
-- asd
+![cognit_DR-PY_docs_vm_inst_storage](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/assets/5037825/2aaf3e72-1f11-4c3e-8132-15526eaae501)
+
+- Name the disk with a meaningful name, so you can identify it in the future easily:
+
+![cognit_DR-PY_docs_disk_name](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/assets/5037825/49bba86b-3c1b-40bd-9c32-745ceee743a2)
+
+- Go to the VM template's Storage section by clicking on Templates -> VMs -> Select the template you are using with your Flavour -> Click on Update <br>
+Then, once you are in the Storage tab, you can choose the disk image you just created in the previous step:
+![cognit_DR-PY_docs_choose_image](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/assets/5037825/59023e52-672e-470c-beeb-3ad72a68b8c0)
+
+## C) Once you have installed the dependencies you needed, running an example such as the following should let you use that third party library:
+Minimal example:
+```
+def pandas_func():
+    import pandas
+    return pandas.__version__
+
+# This is where the user can define the FLAVOUR to be used within COGNIT to deploy the FaaS node.
+sr_conf.faas_flavour = "Nature"
+sr_conf.geolocation = "Atlantide"
+
+# Request the creation of the Serverless Runtime to the COGNIT Provisioning Engine
+try:
+    my_cognit_runtime = ServerlessRuntimeContext(config_path="./examples/cognit-wildfire.yml")
+    # Perform the request of generating and assigning a Serverless Runtime to this Serverless Runtime context.
+    ret = my_cognit_runtime.create(sr_conf)
+except Exception as e:
+    print("Error in config file content: {}".format(e))
+    exit(1)
+
+# Wait until the runtime is ready
+
+# Checks the status of the request of creating the Serverless Runtime, and sleeps 1 sec if still not available.
+while my_cognit_runtime.status != FaaSState.RUNNING:
+    time.sleep(1)
+
+print("COGNIT Serverless Runtime ready!")
+
+# Example offloading a function call to the Serverless Runtime
+result = my_cognit_runtime.call_sync(pandas_func)
+```
+
+Execution output:
+```
+$ python3 -i examples/minimal_offload_sync.py 
+[2024-02-26 10:21:18,564] [WARNING] [serverless_runtime_context.py::55] {'ip': '193.145.247.253', 'city': 'Arrasate / Mondragón', 'region': 'Basque Country', 'country': 'ES', 'loc': '43.0644,-2.4898', 'org': 'AS766 Entidad Publica Empresarial Red.es', 'postal': '20500', 'timezone': 'Europe/Madrid', 'readme': 'https://ipinfo.io/missingauth'}
+[2024-02-26 10:21:18,565] [DEBUG] [_prov_engine_client.py::40] Create GET's URL for latency e: http://cognit-lab.sovereignedge.eu:1337
+[2024-02-26 10:21:19,007] [DEBUG] [_prov_engine_client.py::46] Response from GET for latency Create: <Response [200]>
+[2024-02-26 10:21:19,008] [WARNING] [_prov_engine_client.py::49] Latency to Provisioning Engine is: 0.280872
+[2024-02-26 10:21:19,011] [WARNING] [serverless_runtime_context.py::151] ¡ATTENTION! Your Requirements ENERGY_RENEWABLE=YES                are NOT being sent to COGNIT Scheduler.
+[2024-02-26 10:21:19,012] [WARNING] [serverless_runtime_context.py::153] ¡ATTENTION! This is a temporary measure until                Schduler is working full steam.
+[2024-02-26 10:21:19,012] [WARNING] [_prov_engine_client.py::68] {'SERVERLESS_RUNTIME': {'NAME': 'Example Serverless Runtime', 'FAAS': {'CPU': 1, 'MEMORY': 768, 'DISK_SIZE': 3072, 'FLAVOUR': 'Nature', 'ENDPOINT': ''}, 'SCHEDULING': {'POLICY': 'ENERGY'}, 'DEVICE_INFO': {'LATENCY_TO_PE': 0.666, 'GEOGRAPHIC_LOCATION': 'Atlantide'}}}
+[2024-02-26 10:21:19,013] [WARNING] [_prov_engine_client.py::70] Create [POST] URL: http://cognit-lab.sovereignedge.eu:1337/serverless-runtimes
+[2024-02-26 10:21:21,121] [WARNING] [_prov_engine_client.py::166] Retrieve [GET] URL: http://cognit-lab.sovereignedge.eu:1337/serverless-runtimes/2505
+...
+COGNIT Serverless Runtime ready!
+[2024-02-26 10:22:35,435] [WARNING] [_serverless_runtime_client.py::48] Faas execute sync [POST] URL: http://[2001:67c:22b8:1::15]:8000/v1/faas/execute-sync
+[2024-02-26 10:22:35,436] [WARNING] [_serverless_runtime_client.py::49] Faas execute sync payload: lang='PY' fc='gAWV/AEAAAAAAACMF2Nsb3VkcGlja2xlLmNsb3VkcGlja2xllIwOX21ha2VfZnVuY3Rpb26Uk5QoaACMDV9idWlsdGluX3R5cGWUk5SMCENvZGVUeXBllIWUUpQoSwBLAEsASwFLAktDQw5kAWQAbAB9AHwAagFTAJROSwCGlIwGcGFuZGFzlIwLX192ZXJzaW9uX1+UhpRoCoWUjEwvaG9tZS9hYnJvc2EvcmVwb3MvZ2l0aHViLWRldmljZS1ydW50aW1lLXB5L2V4YW1wbGVzL21pbmltYWxfb2ZmbG9hZF9zeW5jLnB5lIwLcGFuZGFzX2Z1bmOUSx1DBAgBBgGUKSl0lFKUfZROTk50lFKUjBxjbG91ZHBpY2tsZS5jbG91ZHBpY2tsZV9mYXN0lIwSX2Z1bmN0aW9uX3NldHN0YXRllJOUaBV9lH2UKIwIX19uYW1lX1+UaA+MDF9fcXVhbG5hbWVfX5RoD4wPX19hbm5vdGF0aW9uc19flH2UjA5fX2t3ZGVmYXVsdHNfX5ROjAxfX2RlZmF1bHRzX1+UTowKX19tb2R1bGVfX5SMCF9fbWFpbl9flIwHX19kb2NfX5ROjAtfX2Nsb3N1cmVfX5ROjBdfY2xvdWRwaWNrbGVfc3VibW9kdWxlc5RdlIwLX19nbG9iYWxzX1+UfZR1hpSGUjAu' fc_hash='69eb74d492613f0002d615e4e6a9f29579a7f882766cc8b8d8c139f0c3e76094' params=[]
+Offloaded function result ret_code=<ExecReturnCode.SUCCESS: 0> res='2.2.1' err=None
+COGNIT Serverless Runtime deleted!
+```
