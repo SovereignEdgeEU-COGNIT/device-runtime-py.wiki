@@ -89,6 +89,7 @@ print("COGNIT Serverless Runtime ready!")
 # Example offloading a function call to the Serverless Runtime
 result = my_cognit_runtime.call_sync(pandas_func)
 ```
+- (* Note that the import of the third party library should go **within** the function)
 
 Execution output:
 ```
@@ -109,3 +110,4 @@ COGNIT Serverless Runtime ready!
 Offloaded function result ret_code=<ExecReturnCode.SUCCESS: 0> res='2.2.1' err=None
 COGNIT Serverless Runtime deleted!
 ```
+- Note that 'res' value shows the version of the third party library installed, as this is the value we are returning in the 'pandas_func' we offloaded to the SR.
