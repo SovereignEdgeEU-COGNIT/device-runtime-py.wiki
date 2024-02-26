@@ -37,6 +37,13 @@ Click on Update, on the following screen:
 Go to 'Context' tab, and in the 'start script' box, add the command shown in the next picture, replacing pandas, with the dependency(ies) you want to add. (* Please note that this needs to be done right after the virtual environment gets activates with the `source` command)
 ![cognit_DR-PY_docs_context](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/assets/5037825/c0a7d1df-7a69-48ce-bf55-84ecc9fb3c75)
 
-### B.2) Install it/them in the image of the flavour you are using (Complex solution):
-First of all, you need to create a SR of the Flavour you are trying to modify, through the Device Runtime library or using the COGNIT dashboard. <br>
-Go to `/root/serverless-runtime`
+### B.2) Install it/them in the image of the flavour you are using (Complex solution) <br> [* be aware that you will need privileged user permissions to perform many of these actions]:
+- First of all, you need to create a SR of the Flavour you are trying to modify, through the Device Runtime library or using the COGNIT dashboard. <br>
+- Go to `cd /root/serverless-runtime`, and activate the virtual environment in that folder: `source serverless-env/bin/activate`. <br>
+You can perform the installation of the dependency(ies) you need, such as:
+```
+pip install pandas
+```
+- Once this is done, you can save the VM instance's current state as an image within Cognit:
+First, save the current instance's image clicking on Instances -> VMs -> Click on the instance where you performed the changes
+![cognit_DR-PY_docs_vm_inst_storage](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/assets/5037825/510878b4-a0b9-4aa6-8a12-4e85f807d45c)
