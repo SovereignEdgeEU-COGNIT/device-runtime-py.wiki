@@ -28,11 +28,15 @@ Installing collected packages: tzdata, pytz, python-dateutil, pandas
 Successfully installed pandas-2.2.1 python-dateutil-2.8.2 pytz-2024.1 tzdata-2024.1
 ```
 ## B) Install the dependency in the virtual environment of the Flavour you are using. For that, there are two options;
-### B.1) Install it through the start script of the Context of the Flavour's VM template:
+### B.1) Install it through the start script of the Context of the Flavour's VM template (Simple solution):
 
 Click on Templates -> VMs -> Select the template your flavour is using. <br>
 Click on Update, on the following screen:
 ![cognit_DR-PY_docs_vm_template](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/assets/5037825/ff870a81-6983-4a3d-b0fb-37991f79a5e2)
 
-Go to 'Context' tab, and in the 'start script' box, add the command shown in the next picture, replacing pandas, with the dependency(ies) you want to add.
+Go to 'Context' tab, and in the 'start script' box, add the command shown in the next picture, replacing pandas, with the dependency(ies) you want to add. (* Please note that this needs to be done right after the virtual environment gets activates with the `source` command)
 ![cognit_DR-PY_docs_context](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/assets/5037825/c0a7d1df-7a69-48ce-bf55-84ecc9fb3c75)
+
+### B.2) Install it/them in the image of the flavour you are using (Complex solution):
+First of all, you need to create a SR of the Flavour you are trying to modify, through the Device Runtime library or using the COGNIT dashboard. <br>
+Go to `/root/serverless-runtime`
