@@ -45,5 +45,8 @@ You can perform the installation of the dependency(ies) you need, such as:
 pip install pandas
 ```
 - Once this is done, you can save the VM instance's current state as an image within Cognit:
-First, save the current instance's image clicking on Instances -> VMs -> Click on the instance where you performed the changes
+First, save the current instance's image clicking on Instances -> VMs -> Click on the instance where you performed the changes, <br>
+Once you are in the VM instance info screen, go to the Storage tab, and click on the little floppy disk icon, as shown in:
 ![cognit_DR-PY_docs_vm_inst_storage](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/assets/5037825/510878b4-a0b9-4aa6-8a12-4e85f807d45c)
+
+- asd
