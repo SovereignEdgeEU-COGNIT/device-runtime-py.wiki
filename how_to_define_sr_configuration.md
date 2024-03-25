@@ -12,4 +12,5 @@ Being,
 * **sr_conf.scheduling_policies**, a list of policies that can apply to the deployment of the SR about to be deployed, which can be set as specified in the example by default. 
 * **sr_conf.faas_flavour**, the FLAVOUR that user wants to use for its deployment (The available Flavours can be checked in Templates -> Services within the Testbed's Dashboard), in principle each UC has its own Flavour (or Service template) defined in the Testbed, being _"Energy"_, _"SmartCity"_, _"Cybersec"_ and _"Nature"_ the ones that are to be used.
 * **sr_conf.geolocation**, the geolocation provided by the user (e.g.: using a more precise GPS antenna for providing it), instead of the default one. By default, an IP based geolocation will be provided by the Device Runtime's cognit module (library).
-* **lat_to_pe**, the user can set a latency to Provisioning Engine, otherwise Device Runtime cognit module will perform a probe to the PE in order to get a real value.
+* **sr_conf.lat_to_pe**, the user can set a latency to Provisioning Engine, otherwise Device Runtime cognit module will perform a probe to the PE in order to get a real value.<br>
+ASDF
