@@ -26,3 +26,4 @@ sr_conf.scheduling_policies = [EnergySchedulingPolicy(80)]
 update SR # This may trigger a reschedule.
 ```
 Note that doing it the other way around may cause a scheduling ERROR similar to this:
+![cognit_scheduling_error](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/assets/5037825/131b8218-10bd-43c7-b318-eae6a1f8a7ad)
