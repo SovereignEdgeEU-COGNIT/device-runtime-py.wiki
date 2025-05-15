@@ -6,7 +6,8 @@ In an example User application they are set in the following way:
 Which should match with the data model defined for that data structure: [data model](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/main/cognit/models/_cognit_frontend_client.py#L6)
 
 being the meaning of each field:
-`*FLAVOUR*: String describing the flavour of the Runtime. This needs to be preset in the COGNIT instance the user is willing to use, defines the VM where the function will be offloaded, in terms of computing resources and software dependencies.
+```
+*FLAVOUR*: String describing the flavour of the Runtime. This needs to be preset in the COGNIT instance the user is willing to use, defines the VM where the function will be offloaded, in terms of computing resources and software dependencies.
  *MAX_LATENCY*: _[Optional, Integer data type]_. 
 Maximum latency in milliseconds, if this is set the latency measurement will start in the background between the Device and the COGNIT's Edge Clusters.
  *MAX_FUNCTION_EXECUTION_TIME*: _[Optional, Float data type]_. 
@@ -15,7 +16,7 @@ Max execution time allowed for the function.
 Minimum energy renewable percentage to be used when executing the function.
  *GEOLOCATION*: _[Optional, becomes mandatory if MAX_LATENCY is set]_. 
 This allows letting COGNIT know the initial geolocation of the device.
-`
+```
 
 ## Other considerations (TODO)
 - Add the possibility to set Hard and Soft policies for AppRequirements.
