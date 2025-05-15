@@ -5,7 +5,7 @@ In an example User application they are set in the following way:
 
 Which should match with the data model defined for that data structure: [data model](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/main/cognit/models/_cognit_frontend_client.py#L6)
 
-being the meaning of each field:
+Being the meaning of each field:
 
 **FLAVOUR**:<br />
 String describing the flavour of the Runtime. This needs to be preset in the COGNIT instance the user is willing to use, defines the VM where the function will be offloaded, in terms of computing resources and software dependencies.<br />
