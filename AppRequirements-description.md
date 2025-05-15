@@ -13,7 +13,7 @@ String describing the flavour of the Runtime. This needs to be preset in the COG
 Maximum latency in milliseconds, if this is set the latency measurement will start in the background between the Device and the COGNIT's Edge Clusters.<br />
 **MAX_FUNCTION_EXECUTION_TIME**: _[Optional, Float data type]_ <br />
 Max execution time allowed for the function.<br />
-*MIN_ENERGY_RENEWABLE_USAGE**: _[Optional, Integer data type]_ <br /> 
+**MIN_ENERGY_RENEWABLE_USAGE**: _[Optional, Integer data type]_ <br /> 
 Minimum energy renewable percentage to be used when executing the function.<br />
 **GEOLOCATION**: _[Optional, becomes mandatory if MAX_LATENCY is set]_ <br />
 This allows letting COGNIT know the initial geolocation of the device.<br />
