@@ -9,7 +9,7 @@ The meaning of the available requirements is the following:
 * **MAX_LATENCY**: It defines the maximun latency that the user application will tolerate when offloading a function. It is an integer optional parameter that, when it is established, it will select the Edge Cluster with the least latency. Therefore, it is currently a best effort service.
 * **MAX_FUNCTION_EXECUTION_TIME**: It is a float optional requirement that sets the max execution time allowed for the offloaded function.
 * **MIN_ENERGY_RENEWABLE_USAGE**: An integer optional requirement that sets the minimum energy renewable percentage to be used when executing the function.
-* **GEOLOCATION**: It is a mandatory requirement as it is used to select the nearest Edge Cluster for the user application if the MAX_LATENCY requirement is not set. This parameter is composed of a dictionary with two keys that have to be filled with float values: "latitude" and "longitude"
+* **GEOLOCATION**: It is a mandatory requirement as it is used to select the nearest Edge Cluster for the user application if the MAX_LATENCY requirement is not set. This parameter is composed of a dictionary with two keys ("latitude" and "longitude") that have to be filled with float values.
 
 The way to set these requirements is demonstrated in the following example:
 [example code](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/feature/edge-cluster-selection/examples/minimal_offload_sync.py#L51)
