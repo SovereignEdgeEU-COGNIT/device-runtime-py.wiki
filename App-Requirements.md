@@ -1,7 +1,7 @@
 To enable the user application to define application requirements (also known as functional requirements), it should allow the user to specify preferences for the orchestration of resources where the function will be offloaded. This will empower users to customize and optimize the resource allocation based on their specific needs.
 
 These requirements should match with the data model define in the following file:
-[data model](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/main/cognit/models/_cognit_frontend_client.py#L6)
+[data model](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/feature/edge-cluster-selection/cognit/models/_cognit_frontend_client.py#L9)
 
 The meaning of the available requirements is the following:
 
@@ -12,4 +12,4 @@ The meaning of the available requirements is the following:
 * **GEOLOCATION**: It is a mandatory requirements as it is used to select the nearest Edge Cluster for the user application if the MAX_LATENCY requirement is not set. This parameter is composed of a dictionary with two keys that have to be filled with float values: "latitude" and "longitude"
 
 The way to set these requirements is demonstrated in the following example:
-[example code](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/main/examples/minimal_offload_sync.py#L47)
+[example code](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/feature/edge-cluster-selection/examples/minimal_offload_sync.py#L51)
