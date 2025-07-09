@@ -4,4 +4,5 @@
 * Understanding JSON structure of a DR request [expected JSON structure](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/JSON-structure-of-requests-from-Device-Runtime)
 * AppRequirements description [Documentation](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/App-requirements)
 * Offload minIO example [Docs](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/dev/docs/minio_offloading_guide.md)
+* Geolocation based on IP address service [Geolocation example](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/Geolocation-based-on-IP-address-service)
 
