@@ -1,4 +1,4 @@
-# Class: DeviceRuntime
+# DeviceRuntime Class
 
 Class to manage the **Device Runtime**.  
 It is responsible for offloading functions to the Cognit Frontend.
@@ -141,7 +141,7 @@ runtime.update_requirements({"FLAVOUR": "flavour1", "GEOLOCATION": {"latitude": 
 runtime.stop()
 ```
 
-# Class: EdgeClusterFrontendClient
+# EdgeClusterFrontendClient Class
 
 Class to interact with the **Edge Cluster Frontend**.  
 Handles function execution (sync/async), sending device metrics, and connection status management.
@@ -315,7 +315,7 @@ if client.get_has_connection():
     print("Client connected")
 ```
 
-# Class: CognitFrontendClient
+# CognitFrontendClient Class
 
 Class to interact with the **Cognit Frontend Engine**.  
 Used to manage application requirements, upload functions to the DaaS Gateway, and retrieve Edge Cluster Frontend addresses.
@@ -627,7 +627,7 @@ connected = client.get_has_connection()
 deleted = client._app_req_delete()
 ```
 
-# Class: CallQueue
+# CallQueue Class
 
 Class to manage the **FIFO queue** of functions to be executed.  
 It ensures thread-safe access to the queue with a mutex and supports size limits.
@@ -730,7 +730,7 @@ print("Dequeued:", first)
 print("Remaining in queue:", len(queue))
 ```
 
-# Class: SyncResultQueue
+# SyncResultQueue Class
 
 Class to manage a **thread-safe queue** for synchronous execution results.  
 Uses a mutex and condition variable to safely handle a single result at a time.
@@ -811,7 +811,7 @@ result = sync_queue.get_sync_result()
 print("Result received:", result)
 ```
 
-# Class: LatencyCalculator
+# LatencyCalculator Class
 
 Class to calculate network latency to edge clusters using simple ping commands.
 
@@ -911,7 +911,7 @@ latencies = lat_calc.get_latency_for_clusters(edge_clusters)
 print("Latencies:", latencies)
 ```
 
-# Class: FaasParser
+# FaasParser Class
 
 Class responsible for **serializing Python functions** for offloading and **deserializing results** returned from a serverless runtime.
 
@@ -989,7 +989,7 @@ deserialized_add = parser.deserialize(serialized)
 print(deserialized_add(2, 3))  # Output: 5
 ```
 
-# Class: CognitConfig
+# CognitConfig Class
 
 Class to manage and load **Cognit configuration** from a YAML file.  
 Handles credentials, API endpoints, and other runtime configuration parameters.
