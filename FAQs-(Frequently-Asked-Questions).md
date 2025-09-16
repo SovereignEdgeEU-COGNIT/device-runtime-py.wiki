@@ -2,7 +2,7 @@
 
 In case the user wants to use third party libraries un the user application, these are the steps to be followed:
 
-1. Import the dependency you need in the device-runtime-py virtual environment:
+## A) Import the dependency you need in the device-runtime-py virtual environment:
 ```
 $ source serverless-env/bin/activate 
 (serverless-env) $ 
