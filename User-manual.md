@@ -33,5 +33,21 @@ pip install dist/cognit-0.0.0.tar.gz
 
 # Configuration
 
-To start the commun
+So the library manages to communicate effectively with the COGNIT framework, a configuration file has to be provided to the DevieRuntime class when is instantiated. 
 
+Please create a .yaml file with the following structure:
+
+```yaml
+api_endpoint: "Cognit_Frontend_URL"
+credentials: "user:password"
+```
+
+An example of configuration file can be also found [here](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/main/cognit/test/config/cognit_v2.yml)
+
+Once the configuration file is created, provide its path to the DeviceRuntime. The following example provides an example of how to instantiate correctly a DeviceRuntime by providing a configuration file:
+
+```python
+from cognit import device_runtime
+
+my_device_runtime = device_runtime.DeviceRuntime("./examples/cognit-template.yml")
+```
