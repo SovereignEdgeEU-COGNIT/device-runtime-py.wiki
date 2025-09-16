@@ -141,6 +141,278 @@ runtime.update_requirements({"FLAVOUR": "flavour1", "GEOLOCATION": {"latitude": 
 runtime.stop()
 ```
 
+# DeviceRuntimeStateMachine Class
+
+State machine that manages the **Device Runtime** in the Cognit framework, handling authentication, requirement uploads, Edge Cluster Frontend address retrieval, and function offloading.
+
+---
+
+## Summary
+
+### Attributes
+- `cfc` (*CognitFrontendClient*) – Cognit Frontend Client instance.  
+- `ecf` (*EdgeClusterFrontendClient*) – Edge Cluster Frontend Client instance.  
+- `token` (*str*) – JWT token for authentication.  
+- `requirements` (*Scheduling*) – Current application requirements.  
+- `new_requirements` (*Scheduling*) – New requirements pending update.  
+- `new_ecf_address` (*str*) – New Edge Cluster Frontend address if updated.  
+- `call_queue` (*CallQueue*) – Queue for offloaded function calls.  
+- `sync_results_queue` (*SyncResultQueue*) – Queue for synchronous execution results.  
+- `logger` (*CognitLogger*) – Logger instance.  
+- `timer` (*CallbackTimer*) – Timer for periodic ECF address updates.  
+- Counters and state flags for retry limits and requirement changes.
+
+---
+
+## States
+
+- `init` – Initial authentication state.  
+- `send_init_request` – Uploads application requirements.  
+- `get_ecf_address` – Retrieves Edge Cluster Frontend address.  
+- `ready` – Ready to offload functions.
+
+---
+
+## Transitions
+
+- `success_auth` – `init → send_init_request` if token is valid.  
+- `repeat_auth` – `init → init` if token is empty.  
+- `requirements_up` – `send_init_request → get_ecf_address` if requirements uploaded.  
+- `token_not_valid_requirements` – `send_init_request → init` if CFC not connected.  
+- `retry_requirements_upload` – Retry uploading requirements.  
+- `limit_requirements_upload` – Restart CFC if upload attempts exceeded.  
+- `send_init_update_requirements` – Re-upload changed requirements.  
+- `address_obtained` – `get_ecf_address → ready` if ECF and CFC connected.  
+- `token_not_valid_address` – `get_ecf_address → init` if CFC not connected.  
+- `retry_get_address` – Retry getting address.  
+- `limit_get_address` – Restart CFC if address attempts exceeded.  
+- `get_address_update_requirements` – Update requirements during address retrieval.  
+- `result_given` – Stay in `ready` state to offload functions.  
+- `token_not_valid_ready` / `token_not_valid_ready_2` – Re-authenticate if connections lost.  
+- `ready_update_requirements` – Upload new requirements.  
+- `ready_update_ecf_address` – Update Edge Cluster address.
+
+---
+
+## Constructor
+
+```python
+DeviceRuntimeStateMachine(
+    config: CognitConfig, 
+    requirements: Scheduling, 
+    call_queue: CallQueue, 
+    sync_result_queue: SyncResultQueue
+)
+```
+
+**Parameters:**
+- `config` (*CognitConfig*) – Cognit configuration object.  
+- `requirements` (*Scheduling*) – Initial application requirements.  
+- `call_queue` (*CallQueue*) – Queue for function calls.  
+- `sync_result_queue` (*SyncResultQueue*) – Queue for synchronous results.  
+
+---
+
+## Methods
+
+### `on_enter_init()`
+
+Authenticates against Cognit Frontend and retrieves a JWT token. Resets counters and timers.
+
+---
+
+### `on_enter_send_init_request()`
+
+Uploads application requirements to the Cognit Frontend Client. Manages retries and flags for changed requirements.
+
+---
+
+### `on_enter_get_ecf_address()`
+
+Obtains the Edge Cluster Frontend address and initializes the ECF client. Manages retry counters.
+
+---
+
+### `on_enter_ready()`
+
+Processes function offloading. Retrieves calls from the call queue, uploads functions to the DaaS gateway, and executes them synchronously or asynchronously.
+
+---
+
+### `get_new_ecf_address()`
+
+Retrieves a new Edge Cluster Frontend address from the Cognit Frontend Client and updates state if changed.
+
+---
+
+### Condition Methods
+
+- `is_cfc_connected()` – Returns True if Cognit Frontend Client is connected.  
+- `is_ecf_connected()` – Returns True if Edge Cluster Frontend Client is connected.  
+- `is_token_empty()` – Checks if token is empty.  
+- `is_requirement_upload_limit_reached()` – Checks if upload attempt limit reached (3 attempts).  
+- `are_requirements_uploaded()` – Returns True if requirements were successfully uploaded.  
+- `is_get_address_limit_reached()` – Checks if address request limit reached (3 attempts).  
+- `have_requirements_changed()` – Checks if requirements have changed.  
+- `is_new_ecf_address_set()` – Checks if a new Edge Cluster Frontend address is set.  
+
+---
+
+### `change_requirements(new_requirements: Scheduling)`
+
+Sets new requirements to be uploaded.
+
+**Parameters:**
+- `new_requirements` (*Scheduling*) – Updated application requirements.
+
+**Returns:** *bool* – True if requirements were successfully changed, False otherwise.
+
+---
+
+## Usage Example
+
+```python
+# Instantiate state machine
+sm = DeviceRuntimeStateMachine(config, requirements, call_queue, sync_result_queue)
+
+# Run state machine loop (from handler)
+handler.run(interval=0.05)
+
+# Change requirements dynamically
+sm.change_requirements(new_requirements)
+
+# Stop execution
+handler.stop()
+```
+
+# StateMachineHandler Class
+
+Handles the **Device Runtime state machine** by evaluating current states and performing actions according to Cognit Frontend and Edge Cluster Frontend conditions.
+
+---
+
+## Summary
+
+### Attributes
+- `logger` (*CognitLogger*) – Logger instance.  
+- `running` (*bool*) – Flag indicating if the state machine is running.  
+- `sm` (*DeviceRuntimeStateMachine*) – The underlying state machine instance.  
+
+### Methods
+- [`__init__(config, requirements, call_queue, sync_result_queue)`](#constructor)  
+- [`change_requirements(new_requirements: Scheduling) -> bool`](#change_requirementsnew_requirements-scheduling---bool)  
+- [`stop()`](#stop)  
+- [`run(interval=0.05)`](#runinterval005)  
+- [`evaluate_conditions()`](#evaluate_conditions)  
+- [`handle_ready_state()`](#handle_ready_state)  
+- [`handle_init_state()`](#handle_init_state)  
+- [`handle_send_init_request_state()`](#handle_send_init_request_state)  
+- [`handle_get_ecf_address_state()`](#handle_get_ecf_address_state)  
+
+---
+
+## Constructor
+
+```python
+StateMachineHandler(config: CognitConfig, requirements: Scheduling, call_queue: CallQueue, sync_result_queue: SyncResultQueue)
+```
+
+**Parameters:**
+- `config` (*CognitConfig*) – Cognit configuration object.  
+- `requirements` (*Scheduling*) – Initial application requirements.  
+- `call_queue` (*CallQueue*) – Queue for offloaded function calls.  
+- `sync_result_queue` (*SyncResultQueue*) – Queue for synchronous execution results.  
+
+**Example:**
+```python
+handler = StateMachineHandler(config, reqs, call_queue, sync_result_queue)
+```
+
+---
+
+## Methods
+
+### `change_requirements(new_requirements: Scheduling) -> bool`
+
+Updates the requirements in the Device Runtime.  
+
+**Parameters:**
+- `new_requirements` (*Scheduling*) – New application requirements.  
+
+**Returns:** *bool* – `True` if requirements were successfully updated.  
+
+---
+
+### `stop()`
+
+Stops the state machine loop.  
+
+**Example:**
+```python
+handler.stop()
+```
+
+---
+
+### `run(interval=0.05)`
+
+Runs the state machine in a loop, periodically evaluating conditions.  
+
+**Parameters:**
+- `interval` (*float*, optional) – Sleep interval between state evaluations in seconds (default 0.05).  
+
+**Example:**
+```python
+handler.run(interval=0.1)
+```
+
+---
+
+### `evaluate_conditions()`
+
+Evaluates the current state and dispatches to the appropriate handler method.  
+
+---
+
+### `handle_ready_state()`
+
+Handles the **ready** state logic, including token validation and requirement updates.  
+
+---
+
+### `handle_init_state()`
+
+Handles the **init** state logic, managing authentication flow.  
+
+---
+
+### `handle_send_init_request_state()`
+
+Handles the **send_init_request** state logic, including retrying requirement uploads and managing limits.  
+
+---
+
+### `handle_get_ecf_address_state()`
+
+Handles the **get_ecf_address** state logic, obtaining the Edge Cluster Frontend address and managing retries.  
+
+---
+
+## Full usage example
+
+```python
+handler = StateMachineHandler(config, reqs, call_queue, sync_result_queue)
+
+# Change requirements if needed
+handler.change_requirements(new_reqs)
+
+# Start the state machine loop
+handler.run(interval=0.05)
+
+# Stop the state machine
+handler.stop()
+```
+
 # EdgeClusterFrontendClient Class
 
 Class to interact with the **Edge Cluster Frontend**.  
