@@ -106,7 +106,7 @@ There are also Serverless Runtime local disk methods:
 
 ## Function offloading guidelines
 
-To use MinIO within a function that is being offloaded using the [Minio client](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/blob/main/app/modules/_minio_client.py) provided in the Serverless Runtime library (since the offloaded function is executed in the serverless runtime), imported in the function in the same manner as this sentence:
+To use MinIO within a function that is offloaded to the serverless runtime, you should import and use the [MinIO client](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/blob/main/app/modules/_minio_client.py) provided by the Serverless Runtime library directly inside the function. The sentence that imports the client withing the function is:
 
 ```python
 from modules._minio_client import MinioClient
