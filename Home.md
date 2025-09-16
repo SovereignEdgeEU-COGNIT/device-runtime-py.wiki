@@ -17,7 +17,7 @@
 # [Tutorials](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/Tutorials)
 
 * [App Requirements description](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/Tutorials#App-requirements)
-* [Offload minIO example](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/dev/docs/minio_offloading_guide.md)
+* [Offload minIO example](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/Tutorials#Offload-MinIO-example)
 * [Geolocation based on IP address service](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/Tutorials#Geolocation-based-on-IP-address-service)
 
 # [FAQs (Frequently Asked Questions)](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/FAQs-(Frequently-Asked-Questions))
