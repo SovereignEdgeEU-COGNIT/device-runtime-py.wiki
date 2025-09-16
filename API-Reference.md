@@ -26,7 +26,7 @@ runtime = DeviceRuntime("/path/to/config.json")
 - **cognit_config** (*CognitConfig*) – Stores Cognit configuration.  
 - **sync_result_queue** (*SyncResultQueue*) – Handles synchronous function results.  
 - **cognit_logger** (*CognitLogger*) – Logger for runtime messages.  
-- **call_queue** (*CallQueue*) – Queue for async/sync function calls.  
+- **call_queue** (*CallQueue*) – Queue to store Call objects.  
 - **current_reqs** (*Scheduling | None*) – Current scheduling requirements.  
 - **sm_handler** (*StateMachineHandler | None*) – State machine handler instance.  
 - **sm_thread** (*Thread | None*) – Thread running the state machine.
@@ -40,13 +40,13 @@ runtime = DeviceRuntime("/path/to/config.json")
 Launches the state machine (SM) thread with the provided requirements.  
 
 **Parameters:**
-- `init_reqs` (*dict*) – Requirements to be considered when offloading functions.
+- `init_reqs` (*Scheduling*) – Requirements to be considered when offloading functions.
 
 **Returns:** *bool* – `True` if initialized successfully, `False` otherwise.
 
 **Example:**
 ```python
-runtime.init({"cpu": 2, "memory": "1GB"})
+runtime.init({"FLAVOUR": "flavour1", "GEOLOCATION": {"latitude": 0.0, "longitude": 0.0}})
 ```
 
 ---
@@ -69,13 +69,13 @@ runtime.stop()
 Relaunches the SM thread with new requirements.  
 
 **Parameters:**
-- `new_reqs` (*dict*) – New scheduling requirements.
+- `new_reqs` (*Scheduling*) – New scheduling requirements.
 
 **Returns:** *bool* – `True` if requirements were updated successfully, `False` otherwise.
 
 **Example:**
 ```python
-runtime.update_requirements({"cpu": 4, "memory": "2GB"})
+runtime.update_requirements({"FLAVOUR": "flavour1", "GEOLOCATION": {"latitude": 0.0, "longitude": 0.0}})
 ```
 
 ---
@@ -121,9 +121,6 @@ print(result)
 
 ## Full usage example
 
-def my_function(result: ExecResponse):
-   print(result)
-
 ```python
 runtime = DeviceRuntime("/path/to/config.json")
 
@@ -132,6 +129,7 @@ runtime.init({"cpu": 2, "memory": "1GB"})
 
 # Synchronous call
 result = runtime.call(my_function, 10, 20)
+print(f"Result: {result}")
 
 # Asynchronous call
 runtime.call_async(my_function, lambda r: print("Async:", r), 5)
