@@ -55,36 +55,41 @@ However, externally MinIO does support a linux like estructure using slash ("/")
 
 ## Function offloading guidelines
 
-The following must be defined in the function using minio to be offloaded, as only the code inside the offloaded function is preserved.
+To use MinIO within a function that is being offloaded using the [MinIO client](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/feature/minio_client/cognit/modules/_minio_client.py) provided in this library, imported in the function in the same manner as this sentence:
 
-- `endpoint_url`
-  - String defining the Minio endpoint.
-  - It must have the format "`http://IP:PORT`" (Important: "http://" must be included).
-  - Note: Not tested with HTTPS.
-- `access_key`
-  - String defining the Minio username.
-- `secret_key`
-  - String defining the Minio password.
-
-Additionally, the MinioClient import must follow the Serverless Runtime code structure. Curretly, the SR Minio code structure is the following:
-
-```bash
-.
-├── app
-│   ├── main.py
-│   ├── models
-│       └── ...
-│   ├── modules
-│       ├── _minio_client.py
-│       ├── ...
-│   ...
-```
-Considering that the SR code runs inside the "app" folder (*app/main.py*), the root folder becomes "app" and as such the import must be done considering this.
-
-**So for the above structure, the import should be:**
 ```python
 from modules._minio_client import MinioClient
 ```
+
+So the MinIO client can connect to the MinIO service, the following parameters must be provided when initializing the MinIO client:
+
+*  `endpoint_url`
+   - String defining the Minio endpoint.
+   - It must have the format "`http://IP:PORT`" (Important: "http://" must be included).
+   - Note: Not tested with HTTPS.
+*  `access_key`
+   - String defining the Minio username.
+*  `secret_key`
+   - String defining the Minio password.
+
+An example of a function to be offloaded using MinIO is the following:
+
+```python
+def offload_function_example():
+        from modules._minio_client import MinioClient
+        minio_client = MinioClient(
+            endpoint_url=MINIO_ENDPOINT,
+            access_key="minio_user",
+            secret_key="minio_psw"
+        )
+        response = minio_client.list_buckets()
+        return response
+```
+
+Additionally a comprenhensive example can be found [here](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/dev/examples/offload_minio.py)
+
+> [!TIP]
+> Since the function that is offloaded from the Serverless Runtime, make sure the Serverless Runtime has access to the `endpoint_url` provided.
 
 ## Enabling offloaded function logs in the SR log
 There is a possibility to log the internal state of the offloaded funcions inside the Serverless Runtime app log.
