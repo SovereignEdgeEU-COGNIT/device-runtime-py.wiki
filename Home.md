@@ -20,10 +20,9 @@
 * [Offload minIO example](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/dev/docs/minio_offloading_guide.md)
 * [Geolocation based on IP address service](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/Tutorials#Geolocation-based-on-IP-address-service)
 
-# [FAQs (Frequently Asked Questions)]()
+# [FAQs (Frequently Asked Questions)](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/FAQs-(Frequently-Asked-Questions))
 
-* [What kind of functions can I offload?](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/functions_to_offload)
-* [How to define the Serverless Runtime configuration from user's application?](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/how_to_define_sr_configuration)
+* [How to define the Serverless Runtime configuration from user's application?](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/FAQs-(Frequently-Asked-Questions)#how_to_define_sr_configuration)
 
 
 
