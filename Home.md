@@ -5,14 +5,14 @@
 
 # [API reference](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference)
 
-* [DeviceRuntime](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:-DeviceRuntime)
-* [CallQueue](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:-CallQueue)
-* [SyncResultQueue](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:-SyncResultQueue)
-* [DeviceRuntimeStateMachine](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:-DeviceRuntimeSateMachine)
-* [SMHandler](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:-SMHandler)
-* [CognitFrontendClient](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:-CognitFrontendClient)
-* [LatencyCalculator](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:-LatencyCalculator)
-* [EdgeClusterFrontendClient](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:-EdgeClusterFrontendClient)
+* [DeviceRuntime](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:_DeviceRuntime)
+* [CallQueue](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:_CallQueue)
+* [SyncResultQueue](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:_SyncResultQueue)
+* [DeviceRuntimeStateMachine](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:_DeviceRuntimeSateMachine)
+* [SMHandler](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:_SMHandler)
+* [CognitFrontendClient](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:_CognitFrontendClient)
+* [LatencyCalculator](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:_LatencyCalculator)
+* [EdgeClusterFrontendClient](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:_EdgeClusterFrontendClient)
 
 # [Tutorials](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/Tutorials)
 
