@@ -53,7 +53,7 @@ However, externally MinIO does support a linux like estructure using slash ("/")
             └── recording1.csv
     ```
 
-In order to enable communication between an offloaded function and the MinIO service, a [MinIO client](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/Tutorials/_edit) has been developed within the Serverless Runtime. This client provides a set of methods to interact with the service. As for bucket-oriented methods it has:
+In order to enable communication between an offloaded function and the MinIO service, a [Minio Client](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/blob/main/app/modules/_minio_client.py) has been developed within the Serverless Runtime. This client provides a set of methods to interact with the service. As for bucket-oriented methods it has:
 
 - `create_bucket(bucket_name)`
   - Create a bucket.
@@ -106,7 +106,7 @@ There are also Serverless Runtime local disk methods:
 
 ## Function offloading guidelines
 
-To use MinIO within a function that is being offloaded using the [MinIO client](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/feature/minio_client/cognit/modules/_minio_client.py) provided in the Serverless Runtime library (since the offloaded function is executed in the serverless runtime), imported in the function in the same manner as this sentence:
+To use MinIO within a function that is being offloaded using the [Minio client](https://github.com/SovereignEdgeEU-COGNIT/serverless-runtime/blob/main/app/modules/_minio_client.py) provided in the Serverless Runtime library (since the offloaded function is executed in the serverless runtime), imported in the function in the same manner as this sentence:
 
 ```python
 from modules._minio_client import MinioClient
