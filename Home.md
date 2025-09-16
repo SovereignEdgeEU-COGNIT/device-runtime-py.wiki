@@ -1,7 +1,7 @@
-# [User manual]()
+# [User manual](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/User-manual)
 
-* Installation
-* Configuration
+* [Installation](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/User-manual#Installation)
+* [Configuration](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/User-manual#Configuration)
 
 # [API reference]()
 
