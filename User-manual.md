@@ -16,20 +16,20 @@ python3.10 -m venv runtime-env
 source runtime-env/bin/activate
 ```
 
-To install the dependencies needed for this project, move to the main project folder and install the libraries described in [requirements.txt](https://gitlab.ikerlan.es/Investigacion/2EU.0734/github-device-runtime-py/-/blob/main/requirements.txt?ref_type=heads) by typing:
+To install the dependencies needed for this project, move to the main project folder and install the libraries described in [requirements.txt](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/main/requirements.txt) by typing:
 
 ```bash
 cd /path/to/device-runtime-py
 pip install -r requirements.txt
 ```
 
-The library can also be built by executing the [setup.py](https://gitlab.ikerlan.es/Investigacion/2EU.0734/github-device-runtime-py/-/blob/main/setup.py?ref_type=heads) file.
+The library can also be built by executing the [setup.py](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/main/setup.py) file.
 
 To install the library in the virtual environment that is currently activated please type:
 
-"""
+```bash
 pip install dist/cognit-0.0.0.tar.gz
-"""
+```
 
 # Configuration
 
