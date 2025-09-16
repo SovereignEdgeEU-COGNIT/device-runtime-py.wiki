@@ -141,5 +141,107 @@ runtime.update_requirements({"FLAVOUR": "flavour1", "GEOLOCATION": {"latitude": 
 runtime.stop()
 ```
 
+# Class: CallQueue
+
+Class to manage the **FIFO queue** of functions to be executed.  
+It ensures thread-safe access to the queue with a mutex and supports size limits.
+
+---
+
+## Summary
+
+### Attributes
+- `queue` (*list[Call]*) – Internal FIFO list of calls.  
+- `mutex` (*Lock*) – Mutex to ensure thread-safe access.  
+- `size_limit` (*int*) – Maximum number of calls allowed in the queue.  
+- `cognit_logger` (*CognitLogger*) – Logger instance for queue operations.  
+
+### Methods
+- [`__init__(size_limit: int = 50)`](#constructor)  
+- [`add_call(call: Call) -> bool`](#add_callcall-call---bool)  
+- [`get_call() -> Call | None`](#get_call---call--none)  
+- [`__len__() -> int`](#__len__---int)  
+
+---
+
+## Constructor
+
+```python
+CallQueue(size_limit: int = 50)
+```
+
+**Parameters:**
+- `size_limit` (*int*, optional) – Maximum number of calls allowed in the queue (default: `50`).
+
+**Example:**
+```python
+queue = CallQueue(size_limit=100)
+```
+
+---
+
+## Methods
+
+### `add_call(call: Call) -> bool`
+
+Adds a call to the end of the queue.  
+
+**Parameters:**
+- `call` (*Call*) – The function call to enqueue.  
+
+**Returns:** *bool* – `True` if the call was successfully added, `False` if the queue is full.  
+
+**Example:**
+```python
+call = Call(function=my_function, fc_lang="PY", mode="ASYNC", callback=None, params=(1, 2))
+queue.add_call(call)
+```
+
+---
+
+### `get_call() -> Call | None`
+
+Retrieves and removes the first call in the queue.  
+
+**Returns:** *Call | None* – The next call in the queue, or `None` if the queue is empty.  
+
+**Example:**
+```python
+next_call = queue.get_call()
+if next_call:
+    print("Got a call:", next_call)
+```
+
+---
+
+### `__len__() -> int`
+
+Returns the number of calls currently in the queue.  
+
+**Returns:** *int* – Current queue length.  
+
+**Example:**
+```python
+print("Queue length:", len(queue))
+```
+
+---
+
+## Full usage example
+
+```python
+queue = CallQueue(size_limit=3)
+
+# Add calls
+queue.add_call(Call(function=my_function, fc_lang="PY", mode="SYNC", callback=None, params=(10,)))
+queue.add_call(Call(function=my_function, fc_lang="PY", mode="ASYNC", callback=None, params=(20,)))
+
+# Get calls
+first = queue.get_call()
+print("Dequeued:", first)
+
+# Check length
+print("Remaining in queue:", len(queue))
+```
 
 
