@@ -16,6 +16,11 @@
 * [FaaSParser](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#FaaSParser-Class)
 * [CognitConfig](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#CognitConfig-Class)
 
+# [Models and Enums](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/Models-and-Enums)
+
+* [Enums](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/Models-and-Enums#Enums)
+* [Models](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/Models-and-Enums#Models)
+
 # [Tutorials](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/Tutorials)
 
 * [App Requirements description](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/Tutorials#App-requirements)
