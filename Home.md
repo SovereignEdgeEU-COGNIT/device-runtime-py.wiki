@@ -8,7 +8,7 @@
 * [DeviceRuntime](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#DeviceRuntime-Class)
 * [CallQueue](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#CallQueue-Class)
 * [SyncResultQueue](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#SyncResultQueue-Class)
-* [DeviceRuntimeStateMachine](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#DeviceRuntimeSateMachine-Class)
+* [DeviceRuntimeStateMachine](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#DeviceRuntimeStateMachine-Class)
 * [StateMachineHandler](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#StateMachineHandler-Class)
 * [CognitFrontendClient](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#CognitFrontendClient-Class)
 * [LatencyCalculator](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#LatencyCalculator-Class)
