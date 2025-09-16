@@ -89,7 +89,7 @@ def offload_function_example():
 Additionally a comprenhensive example can be found [here](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/dev/examples/offload_minio.py)
 
 > [!TIP]
-> Since the function that is offloaded from the Serverless Runtime, make sure the Serverless Runtime has access to the `endpoint_url` provided.
+> Since the function that is offloaded from the Serverless Runtime, it is the Serverless Runtime who has to connect to the MinIO service. Please, make sure the Serverless Runtime has access to the `endpoint_url` provided.
 
 ## Enabling offloaded function logs in the SR log
 There is a possibility to log the internal state of the offloaded funcions inside the Serverless Runtime app log.
