@@ -6,7 +6,7 @@
 # [API reference](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference)
 
 * [DeviceRuntime](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class_DeviceRuntime)
-* [CallQueue](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:_CallQueue)
+* [CallQueue](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class_CallQueue)
 * [SyncResultQueue](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:_SyncResultQueue)
 * [DeviceRuntimeStateMachine](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:_DeviceRuntimeSateMachine)
 * [SMHandler](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:_SMHandler)
