@@ -5,7 +5,7 @@
 
 # [API reference](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference)
 
-* [DeviceRuntime](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:_DeviceRuntime)
+* [DeviceRuntime](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class_DeviceRuntime)
 * [CallQueue](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:_CallQueue)
 * [SyncResultQueue](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:_SyncResultQueue)
 * [DeviceRuntimeStateMachine](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:_DeviceRuntimeSateMachine)
@@ -13,6 +13,8 @@
 * [CognitFrontendClient](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:_CognitFrontendClient)
 * [LatencyCalculator](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:_LatencyCalculator)
 * [EdgeClusterFrontendClient](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:_EdgeClusterFrontendClient)
+* [FaaSParser](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:_FaaSParser)
+* [CognitConfig](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#Class:_CognitConfig)
 
 # [Tutorials](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/Tutorials)
 
