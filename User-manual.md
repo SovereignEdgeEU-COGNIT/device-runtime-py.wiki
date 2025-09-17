@@ -44,7 +44,7 @@ credentials: "user:password"
 
 An example of configuration file can be also found [here](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/main/cognit/test/config/cognit_v2.yml)
 
-Once the configuration file is created, provide its path to the DeviceRuntime. The following example provides an example of how to instantiate correctly a DeviceRuntime by providing a configuration file:
+Once the configuration file is created, provide its path to the DeviceRuntime. The following example explains how to instantiate correctly a DeviceRuntime by providing a configuration file:
 
 ```python
 from cognit import device_runtime
