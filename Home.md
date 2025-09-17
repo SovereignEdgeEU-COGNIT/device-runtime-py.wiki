@@ -15,6 +15,8 @@
 * [EdgeClusterFrontendClient](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#EdgeClusterFrontendClient-Class)
 * [FaaSParser](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#FaaSParser-Class)
 * [CognitConfig](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#CognitConfig-Class)
+* [CallbackTimer](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/API-Reference#CallbackTimer-Class)
+
 
 # [Models and Enums](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/wiki/Models-and-Enums)
 
