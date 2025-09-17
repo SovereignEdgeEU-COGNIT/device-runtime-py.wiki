@@ -1392,4 +1392,53 @@ pwd = config.cognit_frontend_engine_cfe_pwd
 host, port, pe_usr = config.get_prov_context()
 ```
 
+# CallbackTimer Class
 
+Utility class that repeatedly executes a callback function at fixed time intervals using a background thread.
+
+---
+
+### `__init__(interval: float, callback: Callable)`
+
+Initializes a timer that calls a callback function at regular intervals.
+
+- **interval** (`float`): Interval in seconds between each callback execution.  
+- **callback** (`Callable`): The function to be called at each interval.  
+
+---
+
+### `start() -> None`
+
+Starts the timer.  
+A new thread is launched that periodically executes the callback function.
+
+---
+
+### `stop() -> None`
+
+Stops the timer.  
+The background thread is terminated gracefully.
+
+---
+
+### `_execute() -> None`
+
+Executes the callback function at regular intervals.  
+This method runs inside the background thread and should not be called directly.
+
+---
+
+## Example
+
+```python
+import time
+
+def hello():
+    print("Hello, world!")
+
+# Create a timer that calls `hello` every 2 seconds
+timer = CallbackTimer(2.0, hello)
+
+timer.start()
+time.sleep(6)  # Let it run a few times
+timer.stop()
