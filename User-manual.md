@@ -16,7 +16,7 @@ python3.10 -m venv runtime-env
 source runtime-env/bin/activate
 ```
 
-Now, it is time to install the library COGNIT library in the virtual environment. To do so, execute the [setup.py](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/main/setup.py) file as it is done in the following way: 
+Now, it is time to build the library COGNIT library in the virtual environment. To do so, execute the [setup.py](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/main/setup.py) file as it is done in the following way: 
 
 ```bash
 cd /path/to/device-runtime-py
