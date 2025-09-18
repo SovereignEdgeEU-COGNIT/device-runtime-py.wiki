@@ -16,18 +16,10 @@ python3.10 -m venv runtime-env
 source runtime-env/bin/activate
 ```
 
-To install the dependencies needed for this project, move to the main project folder and install the libraries described in [requirements.txt](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/main/requirements.txt) by typing:
+Now, it is time to install the library COGNIT library in the virtual environment. To do so, execute the [setup.py](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/main/setup.py) file as it is done in the following way: 
 
 ```bash
 cd /path/to/device-runtime-py
-pip install -r requirements.txt
-```
-
-Following this method, the library could only be used within the repository folder. Therefore, it is better to included as a library in the virtual environment.
-
-To install the library COGNIT library in the virtual environment, excute the [setup.py](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/main/setup.py) file. 
-
-```bash
 python setup.py sdist
 ```
 
@@ -37,7 +29,7 @@ Then, it can be installed in the virtual environment that is currently activated
 pip install dist/cognit-0.0.0.tar.gz
 ```
 
-Dependencies will also be installed during this step. By installing the COGNIT library in the virtual environment, it can be imported in any location while the virtual environment remain activated.
+Library dependencies,which are described in the [requirements.txt](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/main/requirements.txt), will also be installed during at this stage. By installing the COGNIT library in the virtual environment, it can be imported in any location while the virtual environment remain activated.
 
 # Configuration
 
