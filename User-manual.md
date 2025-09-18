@@ -23,7 +23,7 @@ cd /path/to/device-runtime-py
 python setup.py sdist
 ```
 
-Then, it can be installed in the virtual environment that is currently activated please type:
+Then, it can be installed in the currently activated virtual environment executing:
 
 ```bash
 pip install dist/cognit-0.0.0.tar.gz
