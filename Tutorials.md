@@ -3,7 +3,7 @@
 To enable the user application to define application requirements, also known as functional requirements, it should allow the user to specify preferences for the orchestration of resources where the function will be offloaded. This will empower users to customize and optimize the resource allocation based on their specific needs.
 
 These requirements should match with the data model define in the following file:
-[data model](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/feature/edge-cluster-selection/cognit/models/_cognit_frontend_client.py#L9)
+[data model](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/main/cognit/models/_cognit_frontend_client.py#L9)
 
 The meaning of the available requirements is the following:
 
@@ -13,7 +13,7 @@ The meaning of the available requirements is the following:
 * **MIN_ENERGY_RENEWABLE_USAGE**: An integer optional requirement that sets the minimum energy renewable percentage to be used when executing the function.
 * **GEOLOCATION**: It is a mandatory requirement as it is used to select the nearest Edge Cluster for the user application if the MAX_LATENCY requirement is not set. This parameter is composed of a dictionary with two keys ("latitude" and "longitude") that have to be filled with float values.
 
-The way to set these requirements is demonstrated in this [example](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/feature/edge-cluster-selection/examples/minimal_offload_sync.py#L51)
+The way to set these requirements is demonstrated in this [example](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/main/examples/minimal_offload_sync.py#L51)
 
 # Offload MinIO example
 
@@ -137,7 +137,7 @@ def offload_function_example():
         return response
 ```
 
-Additionally, you can find a broader example [here](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/dev/examples/offload_minio.py)
+Additionally, you can find a broader example [here](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/main/examples/offload_minio.py)
 
 > [!TIP]
 > Since the function is offloaded from the Serverless Runtime, it is the Serverless Runtime that must connect to the MinIO service. Please ensure that the Serverless Runtime has network access to the specified `endpoint_url`.
@@ -162,7 +162,7 @@ cognit_logger.critical("This is a  CRITICAL  level message")
 
 ```
 
-When the SR app runs the offloaded function, the logger will also include the logs registered within that function. An example of log registrations can be found [here](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/dev/examples/offload_minio.py)
+When the SR app runs the offloaded function, the logger will also include the logs registered within that function. An example of log registrations can be found [here](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/main/examples/offload_minio.py)
 
 # Geolocation based on IP address service
 
