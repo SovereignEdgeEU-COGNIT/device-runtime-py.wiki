@@ -12,6 +12,8 @@ The meaning of the available requirements is the following:
 * **MAX_FUNCTION_EXECUTION_TIME**: It is a float optional requirement that sets the max execution time allowed for the offloaded function.
 * **MIN_ENERGY_RENEWABLE_USAGE**: An integer optional requirement that sets the minimum energy renewable percentage to be used when executing the function.
 * **GEOLOCATION**: It is a mandatory requirement as it is used to select the nearest Edge Cluster for the user application if the MAX_LATENCY requirement is not set. This parameter is composed of a dictionary with two keys ("latitude" and "longitude") that have to be filled with float values.
+* **ID**: Unique identifier assigned to each device. Used to estimate load and improve optimizer decisions. This field is mandatory and must be of type string.
+* **PROVIDER**: It is an optional field that provides a list of provider identifiers used to restrict cluster selection by provider.
 
 The way to set these requirements is demonstrated in this [example](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/main/examples/minimal_offload_sync.py#L51)
 
