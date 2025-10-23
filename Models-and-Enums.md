@@ -39,7 +39,7 @@ Represents geographic coordinates.
 ---
 
 ## `Scheduling`
-Application runtime requirements (AppRequirements).
+Application runtime requirements.
 
 | Field                           | Type        | Description |
 |---------------------------------|------------|-------------|
