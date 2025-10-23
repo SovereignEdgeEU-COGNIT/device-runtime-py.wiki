@@ -14,6 +14,7 @@ The meaning of the available requirements is the following:
 * **GEOLOCATION**: It is a mandatory requirement as it is used to select the nearest Edge Cluster for the user application if the MAX_LATENCY requirement is not set. This parameter is composed of a dictionary with two keys ("latitude" and "longitude") that have to be filled with float values.
 * **ID**: Unique identifier assigned to each device. Used to estimate load and improve optimizer decisions. This field is mandatory and must be of type string.
 * **PROVIDER**: It is an optional field that provides a list of provider identifiers used to restrict cluster selection by provider.
+* **IS_CONFIDENTIAL**: It is an optional requirement and indicates if Confidential Computing is required for the execution of the functions. By default this requirement is set to false.
 
 The way to set these requirements is demonstrated in this [example](https://github.com/SovereignEdgeEU-COGNIT/device-runtime-py/blob/main/examples/minimal_offload_sync.py#L51)
 
