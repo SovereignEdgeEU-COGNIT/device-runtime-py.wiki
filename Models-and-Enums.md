@@ -43,11 +43,14 @@ Application runtime requirements (AppRequirements).
 
 | Field                           | Type        | Description |
 |---------------------------------|------------|-------------|
-| FLAVOUR                          | str        | String describing the flavour of the Runtime. One identifier per DaaS/FaaS. |
-| MAX_LATENCY                       | int       | Maximum latency in milliseconds. Optional. |
-| MAX_FUNCTION_EXECUTION_TIME       | float    | Maximum execution time allowed for the function. Optional. |
-| MIN_ENERGY_RENEWABLE_USAGE        | int       | Minimum renewable energy percentage. Optional. |
-| GEOLOCATION                       | Geolocation| Geolocation info (latitude and longitude). |
+| FLAVOUR                           | str         | String describing the flavour of the Runtime. One identifier per DaaS/FaaS. |
+| MAX_LATENCY                       | int         | Maximum latency in milliseconds. Optional. |
+| MAX_FUNCTION_EXECUTION_TIME       | float       | Maximum execution time allowed for the function. Optional. |
+| MIN_ENERGY_RENEWABLE_USAGE        | int         | Minimum renewable energy percentage. Optional. |
+| GEOLOCATION                       | Geolocation | Geolocation info (latitude and longitude). |
+| ID                                | str         | Unique identifier for the device. |
+| PROVIDERS                         | List[str]   | List of provider identifiers used to restrict cluster selection. Optional |
+| IS_CONFIDENTIAL                   | bool        | If confidential computing needs to be required. Optional |
 
 ---
 
